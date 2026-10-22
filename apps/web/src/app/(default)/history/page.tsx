@@ -12,7 +12,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -20,7 +20,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -45,7 +45,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

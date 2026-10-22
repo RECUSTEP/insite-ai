@@ -16,7 +16,7 @@ export async function UpdateAuthForm({ id }: Props) {
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

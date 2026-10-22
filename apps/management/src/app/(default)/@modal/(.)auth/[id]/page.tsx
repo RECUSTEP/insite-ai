@@ -2,15 +2,17 @@ import { UpdateAuthForm } from "@/app/(default)/auth/[id]/_components/update-aut
 import { Modal } from "../../_components/modal";
 
 type Props = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-export default function Page({ params }: Props) {
+export default async function Page({ params }: Props) {
+  const { id } = await params;
+
   return (
     <Modal title="認証情報を編集">
-      <UpdateAuthForm id={params.id} />
+      <UpdateAuthForm id={id} />
     </Modal>
   );
 }

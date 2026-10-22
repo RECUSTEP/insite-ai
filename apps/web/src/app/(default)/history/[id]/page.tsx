@@ -6,12 +6,16 @@ import { css } from "styled-system/css";
 import { HistoryDetail } from "./_components/history-detail";
 
 type Props = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-export default function Page({ params }: Props) {
+export const runtime = "nodejs";
+
+export default async function Page({ params }: Props) {
+  const { id } = await params;
+
   return (
     <>
       <Button asChild variant="ghost" mb={4} px={2} ml={-2} color="text.secondary">
@@ -31,7 +35,7 @@ export default function Page({ params }: Props) {
       >
         利用履歴
       </Text>
-      <HistoryDetail id={params.id} />
+      <HistoryDetail id={id} />
     </>
   );
 }

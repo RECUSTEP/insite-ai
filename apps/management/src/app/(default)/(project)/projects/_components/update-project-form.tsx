@@ -16,7 +16,7 @@ export async function UpdateProjectForm({ id }: Props) {
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

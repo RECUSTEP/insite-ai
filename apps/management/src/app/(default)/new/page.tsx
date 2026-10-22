@@ -8,12 +8,12 @@ const searchParamsSchema = z.object({
   authId: z.string().optional(),
 });
 
-export default function Page({
+export default async function Page({
   searchParams,
 }: {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { authId } = searchParamsSchema.parse(searchParams);
+  const { authId } = searchParamsSchema.parse(await searchParams);
 
   return (
     <VStack justifyContent="center" py="8" gap="8">

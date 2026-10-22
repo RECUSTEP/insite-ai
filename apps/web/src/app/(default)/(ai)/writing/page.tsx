@@ -1,14 +1,13 @@
 import { Text } from "@/components/ui/text";
 import { createClient } from "@/lib/api";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { cookies } from "next/headers";
 import { css } from "styled-system/css";
 import { Flex, HStack } from "styled-system/jsx";
 import { ProjectSelector } from "../../_components/project-selector";
 import { HelpPopover } from "../_components/help-popover";
 import { PageHistory } from "../_components/page-history";
-import type { TabPanelProps } from "../_components/tab-panel";
+import { TabPanel, type TabPanelProps } from "../_components/tab-panel-client";
 import { FeedPostForm } from "./_components/feed-post-form";
 import { ProfileForm } from "./_components/profile";
 import { ReelAndStoriesForm } from "./_components/reel-and-stories";
@@ -16,10 +15,6 @@ import { ReelAndStoriesForm } from "./_components/reel-and-stories";
 export const metadata: Metadata = {
   title: "ライティングAI（Instagram）",
 };
-
-const TabPanel = dynamic(() => import("../_components/tab-panel").then((mod) => mod.TabPanel), {
-  ssr: false,
-});
 
 async function fetchInstructionGuide() {
   const client = createClient();
@@ -31,7 +26,7 @@ async function fetchInstructionGuide() {
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -51,7 +46,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -59,7 +54,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

@@ -18,9 +18,9 @@ const searchParamsSchema = z.object({
 export default async function Page({
   searchParams,
 }: {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { page } = searchParamsSchema.parse(searchParams);
+  const { page } = searchParamsSchema.parse(await searchParams);
   const client = createClient();
   const response = await client.admin.auth.$get(
     {
@@ -31,7 +31,7 @@ export default async function Page({
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

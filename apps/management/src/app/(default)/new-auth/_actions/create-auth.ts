@@ -32,7 +32,7 @@ export async function createAuthAction(
 
     const authResponse = await client.admin.auth.$post(
       { json: payload },
-      { headers: { cookie: cookies().toString() } },
+      { headers: { cookie: (await cookies()).toString() } },
     );
 
     if (!authResponse.ok) {
@@ -70,7 +70,7 @@ export async function createAuthAction(
 
     const projectResponse = await client.admin.projects.$post(
       { json: projectPayload },
-      { headers: { cookie: cookies().toString() } },
+      { headers: { cookie: (await cookies()).toString() } },
     );
 
     if (!projectResponse.ok) {

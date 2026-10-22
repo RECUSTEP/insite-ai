@@ -1,14 +1,13 @@
 import { Text } from "@/components/ui/text";
 import { createClient } from "@/lib/api";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { cookies } from "next/headers";
 import { css } from "styled-system/css";
 import { Flex, HStack } from "styled-system/jsx";
 import { ProjectSelector } from "../../_components/project-selector";
 import { HelpPopover } from "../_components/help-popover";
 import { PageHistory } from "../_components/page-history";
-import type { TabPanelProps } from "../_components/tab-panel";
+import { TabPanel, type TabPanelProps } from "../_components/tab-panel-client";
 import { ImageForm } from "./_components/image-form";
 import { NoImageForm } from "./_components/no-image-form";
 
@@ -26,7 +25,7 @@ async function fetchInstructionGuide() {
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -39,10 +38,6 @@ async function fetchInstructionGuide() {
   return await response.json();
 }
 
-const TabPanel = dynamic(() => import("../_components/tab-panel").then((mod) => mod.TabPanel), {
-  ssr: false,
-});
-
 export default async function Page() {
   const instructionGuides = await fetchInstructionGuide();
   const client = createClient();
@@ -50,7 +45,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -58,7 +53,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

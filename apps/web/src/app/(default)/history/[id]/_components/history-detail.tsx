@@ -19,7 +19,7 @@ export async function HistoryDetail({ id }: Props) {
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

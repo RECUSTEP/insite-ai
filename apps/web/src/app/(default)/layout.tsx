@@ -15,7 +15,7 @@ export default async function Layout({
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

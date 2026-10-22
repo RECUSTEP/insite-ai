@@ -22,7 +22,7 @@ export default async function DashboardPage() {
       {},
       {
         headers: {
-          cookie: cookies().toString(),
+          cookie: (await cookies()).toString(),
         },
       },
     );

@@ -17,7 +17,7 @@ export async function HelpPopover({ contents }: Props) {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

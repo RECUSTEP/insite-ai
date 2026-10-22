@@ -16,7 +16,7 @@ export async function toggleMetaInsightAction(
         param: { projectId },
         json: { metaInsightEnabled: enabled }
       },
-      { headers: { cookie: cookies().toString() } },
+      { headers: { cookie: (await cookies()).toString() } },
     );
 
     if (!response.ok) {

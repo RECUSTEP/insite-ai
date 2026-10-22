@@ -24,7 +24,7 @@ export async function createProjectAction(
 
     const response = await client.project.$post(
       { json: submission.value },
-      { headers: { cookie: cookies().toString() } },
+      { headers: { cookie: (await cookies()).toString() } },
     );
 
     if (!response.ok) {

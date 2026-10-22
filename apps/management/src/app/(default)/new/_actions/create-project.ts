@@ -30,7 +30,7 @@ export async function createProjectAction(
 
     const response = await client.admin.projects.$post(
       { json: { ...submission.value, seoAddonEnabled } },
-      { headers: { cookie: cookies().toString() } },
+      { headers: { cookie: (await cookies()).toString() } },
     );
 
     if (!response.ok) {

@@ -1,14 +1,13 @@
 import { Text } from "@/components/ui/text";
 import { createClient } from "@/lib/api";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { cookies } from "next/headers";
 import { css } from "styled-system/css";
 import { Flex, HStack } from "styled-system/jsx";
 import { ProjectSelector } from "../../_components/project-selector";
 import { HelpPopover, type Props as HelpPopoverProps } from "../_components/help-popover";
 import { PageHistory } from "../_components/page-history";
-import type { TabPanelProps } from "../_components/tab-panel";
+import { TabPanel, type TabPanelProps } from "../_components/tab-panel-client";
 import { AccountAnalysisForm } from "./_components/account-analysis-form";
 import { CompetitorAnalysisForm } from "./_components/competitor-analysis-form";
 import { CompetitorAnalysisWrapper } from "./_components/competitor-analysis-wrapper";
@@ -20,17 +19,13 @@ export const metadata: Metadata = {
   title: "分析AI",
 };
 
-const TabPanel = dynamic(() => import("../_components/tab-panel").then((mod) => mod.TabPanel), {
-  ssr: false,
-});
-
 export default async function Page() {
   const client = createClient();
   const projectRes = await client.project.$get(
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -38,7 +33,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

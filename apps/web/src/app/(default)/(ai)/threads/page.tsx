@@ -1,24 +1,19 @@
 import { Text } from "@/components/ui/text";
 import { createClient } from "@/lib/api";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { cookies } from "next/headers";
 import { css } from "styled-system/css";
 import { Flex, HStack } from "styled-system/jsx";
 import { ProjectSelector } from "../../_components/project-selector";
 import { HelpPopover } from "../_components/help-popover";
 import { PageHistory } from "../_components/page-history";
-import type { TabPanelProps } from "../_components/tab-panel";
+import { TabPanel, type TabPanelProps } from "../_components/tab-panel-client";
 import { ThreadsForm } from "./_components/threads-form";
 import { ThreadsNoImageForm } from "./_components/threads-no-image-form";
 
 export const metadata: Metadata = {
   title: "ライティングAI（Threads）",
 };
-
-const TabPanel = dynamic(() => import("../_components/tab-panel").then((mod) => mod.TabPanel), {
-  ssr: false,
-});
 
 async function fetchInstructionGuide() {
   const client = createClient();
@@ -30,7 +25,7 @@ async function fetchInstructionGuide() {
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -50,7 +45,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -58,7 +53,7 @@ export default async function Page() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

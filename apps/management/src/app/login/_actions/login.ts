@@ -31,7 +31,7 @@ export async function loginAction(
     });
   }
 
-  const c = cookies();
+  const c = await cookies();
   response.headers
     .getSetCookie()
     .map((cookie) => parseSetCookie(cookie))

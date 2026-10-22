@@ -7,12 +7,12 @@ import { redirect } from "next/navigation";
 
 export async function logout() {
   const client = createClient();
-  const c = cookies();
+  const c = await cookies();
   const response = await client.logout.$post(
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

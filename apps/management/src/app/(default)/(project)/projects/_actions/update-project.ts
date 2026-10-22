@@ -30,7 +30,7 @@ export async function updateProjectAction(
 
     const response = await client.admin.projects[":projectId"].$patch(
       { param: { projectId }, json: { ...submission.value, seoAddonEnabled } },
-      { headers: { cookie: cookies().toString() } },
+      { headers: { cookie: (await cookies()).toString() } },
     );
 
     if (!response.ok) {

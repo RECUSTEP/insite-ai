@@ -34,7 +34,7 @@ export async function saveProjectInfoAction(
       { json: setDefaultEmptyString(submission.value) },
       {
         headers: {
-          cookie: cookies().toString(),
+          cookie: (await cookies()).toString(),
         },
       },
     );

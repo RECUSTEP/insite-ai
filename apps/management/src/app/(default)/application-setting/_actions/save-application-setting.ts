@@ -43,7 +43,7 @@ export async function saveApplicationSettingAction(
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

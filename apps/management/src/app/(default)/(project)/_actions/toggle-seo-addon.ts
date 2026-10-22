@@ -16,7 +16,7 @@ export async function toggleSeoAddonAction(
         param: { projectId }, 
         json: { seoAddonEnabled: enabled } 
       },
-      { headers: { cookie: cookies().toString() } },
+      { headers: { cookie: (await cookies()).toString() } },
     );
 
     if (!response.ok) {

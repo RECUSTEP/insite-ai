@@ -117,7 +117,7 @@ export default async function HomePage() {
 
   const projectRes = await client.project.$get(
     {},
-    { headers: { cookie: cookies().toString() } },
+    { headers: { cookie: (await cookies()).toString() } },
   );
 
   let seoAddonEnabled = false;

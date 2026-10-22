@@ -2,15 +2,17 @@ import { UpdateProjectForm } from "@/app/(default)/(project)/projects/_component
 import { Modal } from "../../_components/modal";
 
 type Props = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-export default function Page({ params }: Props) {
+export default async function Page({ params }: Props) {
+  const { id } = await params;
+
   return (
     <Modal title="プロジェクトを編集">
-      <UpdateProjectForm id={params.id} />
+      <UpdateProjectForm id={id} />
     </Modal>
   );
 }

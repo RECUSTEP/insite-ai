@@ -25,7 +25,7 @@ export async function saveAnnounce(input: AnnounceInput) {
       },
       {
         headers: {
-          cookie: cookies().toString(),
+          cookie: (await cookies()).toString(),
         },
       },
     );
@@ -49,7 +49,7 @@ export async function saveAnnounce(input: AnnounceInput) {
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );
@@ -74,7 +74,7 @@ export async function deleteAnnounce(id: number) {
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

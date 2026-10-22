@@ -32,7 +32,7 @@ export async function deleteAuthAction(
 
   const response = await client.admin.auth[":id"].$delete(
     { param: { id: submission.value.id } },
-    { headers: { cookie: cookies().toString() } },
+    { headers: { cookie: (await cookies()).toString() } },
   );
 
   if (!response.ok) {

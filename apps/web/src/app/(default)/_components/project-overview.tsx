@@ -17,7 +17,7 @@ export async function ProjectOverview() {
     {},
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

@@ -4,19 +4,21 @@ import { VStack } from "styled-system/jsx";
 import { UpdateAuthForm } from "./_components/update-auth-form";
 
 type Props = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-export default function Page({ params }: Props) {
+export default async function Page({ params }: Props) {
+  const { id } = await params;
+
   return (
     <VStack justifyContent="center" py="8" gap="8">
       <Text as="h1" size="xl">
         プロジェクトを編集
       </Text>
       <div className={css({ minW: "md" })}>
-        <UpdateAuthForm id={params.id} />
+        <UpdateAuthForm id={id} />
       </div>
     </VStack>
   );

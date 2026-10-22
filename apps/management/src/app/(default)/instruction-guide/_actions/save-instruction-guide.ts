@@ -35,7 +35,7 @@ export async function saveInstructionGuideAction(
     },
     {
       headers: {
-        cookie: cookies().toString(),
+        cookie: (await cookies()).toString(),
       },
     },
   );

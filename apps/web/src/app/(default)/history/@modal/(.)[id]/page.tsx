@@ -2,15 +2,19 @@ import { HistoryDetail } from "../../[id]/_components/history-detail";
 import { Modal } from "./_components/modal";
 
 type Props = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-export default function Page({ params }: Props) {
+export const runtime = "nodejs";
+
+export default async function Page({ params }: Props) {
+  const { id } = await params;
+
   return (
     <Modal title="利用履歴">
-      <HistoryDetail id={params.id} />
+      <HistoryDetail id={id} />
     </Modal>
   );
 }

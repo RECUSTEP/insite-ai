@@ -14,9 +14,9 @@ const PAGE_SIZE = 20;
 export default async function Home({
   searchParams,
 }: {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { page, text } = searchParamsSchema.parse(searchParams);
+  const { page, text } = searchParamsSchema.parse(await searchParams);
 
   let authWithProjects: AuthWithProjects[] = [];
   let hasNext = false;
@@ -34,7 +34,7 @@ export default async function Home({
       },
       {
         headers: {
-          cookie: cookies().toString(),
+          cookie: (await cookies()).toString(),
         },
       },
     );

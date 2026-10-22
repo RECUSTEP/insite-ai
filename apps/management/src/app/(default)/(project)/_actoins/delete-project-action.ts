@@ -32,7 +32,7 @@ export async function deleteProjectAction(
 
   const response = await client.admin.projects[":projectId"].$delete(
     { param: { projectId: submission.value.projectId } },
-    { headers: { cookie: cookies().toString() } },
+    { headers: { cookie: (await cookies()).toString() } },
   );
 
   if (!response.ok) {
