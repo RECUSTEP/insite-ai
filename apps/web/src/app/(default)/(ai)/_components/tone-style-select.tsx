@@ -2,6 +2,7 @@
 
 import { Select } from "@/components/ui/select";
 import { Portal } from "@ark-ui/react";
+import { createListCollection } from "@ark-ui/react/select";
 import { ChevronDownIcon } from "lucide-react";
 import { css } from "styled-system/css";
 
@@ -30,7 +31,7 @@ export function ToneStyleSelect(props: Props) {
 
   return (
     <Select.Root
-      items={[...TONE_STYLE_OPTIONS]}
+      collection={createListCollection({ items: [...TONE_STYLE_OPTIONS] })}
       name={props.name ?? "toneStyle"}
       value={isControlled ? [props.value!] : undefined}
       defaultValue={isControlled ? undefined : [defaultValue]}

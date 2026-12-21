@@ -4,7 +4,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { type SubmissionResult, useForm } from "@conform-to/react";
-import { parseWithZod } from "@conform-to/zod";
+import { parseWithZod } from "@conform-to/zod/v4";
 import { createProjectSchema } from "api/schema";
 import { useFormState } from "react-dom";
 import { css } from "styled-system/css";

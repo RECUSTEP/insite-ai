@@ -18,9 +18,9 @@
     "format": "biome format . --write"
   },
   "dependencies": {
-    "@ark-ui/react": "^3.6.2",
-    "@conform-to/react": "^1.1.5",
-    "@conform-to/zod": "^1.1.5",
+    "@ark-ui/react": "4.9.2",
+    "@conform-to/react": "1.21.5",
+    "@conform-to/zod": "1.21.5",
     "@repo/configuration": "workspace:*",
     "@tanstack/react-table": "^8.20.1",
     "api": "workspace:*",
@@ -33,10 +33,10 @@
     "react-dom": "^18",
     "react-markdown": "^9.0.1",
     "remark-gfm": "^4.0.0",
-    "zod": "^3.23.8"
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/next-on-pages": "1",
+    "@cloudflare/next-on-pages": "1.13.16",
     "@cloudflare/workers-types": "catalog:",
     "@pandacss/dev": "^0.44.0",
     "@park-ui/panda-preset": "^0.43.1",

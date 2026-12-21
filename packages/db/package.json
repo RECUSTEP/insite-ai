@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "drizzle-orm": "catalog:",
-    "nanoid": "^5.0.7"
+    "nanoid": "5.1.16"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",

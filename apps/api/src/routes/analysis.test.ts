@@ -95,6 +95,7 @@ describe("analysis", () => {
       },
       {
         waitUntil: () => undefined,
+        props: {},
         passThroughOnException: () => undefined,
       },
     ).index.$post(
@@ -129,6 +130,7 @@ describe("analysis", () => {
       },
       {
         waitUntil: (p) => p.then(resolve).catch(reject),
+        props: {},
         passThroughOnException: () => undefined,
       },
     ).index.$post(
@@ -168,6 +170,7 @@ describe("analysis", () => {
       },
       {
         waitUntil: () => undefined,
+        props: {},
         passThroughOnException: () => undefined,
       },
     ).index.$post(
@@ -202,6 +205,7 @@ describe("analysis", () => {
       },
       {
         waitUntil: (p) => p.then(resolve).catch(reject),
+        props: {},
         passThroughOnException: () => undefined,
       },
     ).index.$post(

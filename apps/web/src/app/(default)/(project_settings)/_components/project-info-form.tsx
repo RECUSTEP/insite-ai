@@ -4,7 +4,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { useForm } from "@conform-to/react";
-import { parseWithZod } from "@conform-to/zod";
+import { parseWithZod } from "@conform-to/zod/v4";
 import { projectInfoSchema } from "api/schema";
 import { CheckCircleIcon } from "lucide-react";
 import { useEffect } from "react";

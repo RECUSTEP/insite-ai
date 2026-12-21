@@ -4,7 +4,7 @@ import { Field } from "@/components/ui/field";
 import { Text } from "@/components/ui/text";
 import { Textarea } from "@/components/ui/textarea";
 import { useForm } from "@conform-to/react";
-import { parseWithZod } from "@conform-to/zod";
+import { parseWithZod } from "@conform-to/zod/v4";
 import { saveInstructionGuideSchema } from "api/schema";
 import { CheckCircleIcon } from "lucide-react";
 import { useCallback } from "react";

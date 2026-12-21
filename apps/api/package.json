@@ -20,20 +20,20 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hono/zod-validator": "^0.2.2",
+    "@hono/zod-validator": "0.9.2",
     "@repo/db": "workspace:*",
     "@repo/module": "workspace:*",
     "@repo/configuration": "workspace:*",
     "drizzle-orm": "catalog:",
     "es-toolkit": "^1.16.0",
     "hono": "catalog:",
-    "openai": "^4.56.0",
-    "zod": "^3.23.8"
+    "openai": "6.49.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "@cloudflare/workers-types": "catalog:",
-    "@libsql/client": "^0.7.0",
+    "@libsql/client": "0.17.4",
     "drizzle-kit": "catalog:",
     "vite-tsconfig-paths": "^4.3.2",
     "vitest": "4.1.12",

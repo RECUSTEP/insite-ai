@@ -1,5 +1,5 @@
 import * as schemas from "@repo/db/schema";
-import { eq } from "drizzle-orm";
+import { DrizzleQueryError, eq } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { Err, Ok, type Result } from "ts-results";
 import type { z } from "zod";
@@ -11,6 +11,18 @@ import { CommonUseCaseError, SessionUseCaseError } from "../error";
 export type SessionConfig = {
   sessionDuration: number;
 };
+
+function sessionError(e: unknown) {
+  // Drizzle wraps database failures with the full SQL and session parameters.
+  if (e instanceof DrizzleQueryError) {
+    if (e.cause?.message.endsWith("FOREIGN KEY constraint failed")) {
+      return Err(`${CommonUseCaseError.UnknownError}: FOREIGN KEY constraint failed`);
+    }
+    return Err(CommonUseCaseError.UnknownError);
+  }
+  const msg = e instanceof Error ? e.message : String(e);
+  return Err(`${CommonUseCaseError.UnknownError}: ${msg}`);
+}
 
 class BaseSessionUseCase<
   T extends "d1" | "libsql",
@@ -27,17 +39,18 @@ class BaseSessionUseCase<
     super(db);
     this.config = config;
     this.schema = schema;
-    this.createSessionSchema = createInsertSchema(schema).omit({
-      id: true,
-      expiresAt: true,
-    });
-    this.validateSessionSchema = createInsertSchema(schema).pick({ id: true });
-    this.deleteSessionSchema = createInsertSchema(schema).pick({ id: true });
+    const generated = { id: true, expiresAt: true } as const;
+    this.createSessionSchema =
+      schema === schemas.sessions
+        ? createInsertSchema(schemas.sessions).omit(generated)
+        : createInsertSchema(schemas.adminSessions).omit(generated);
+    this.validateSessionSchema = createInsertSchema(schemas.sessions).pick({ id: true });
+    this.deleteSessionSchema = this.validateSessionSchema;
     this.updateSessionSchema = createInsertSchema(schema);
   }
 
   async createSession(
-    input: z.infer<typeof this.createSessionSchema>,
+    input: Omit<S["$inferInsert"], "id" | "expiresAt">,
   ): Promise<Result<S["$inferInsert"], string>> {
     const parseResult = await this.createSessionSchema.safeParseAsync(input);
     if (!parseResult.success) {
@@ -61,9 +74,7 @@ class BaseSessionUseCase<
       }
       return Ok(result);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      console.error("[SessionUseCase]", msg, e);
-      return Err(`${CommonUseCaseError.UnknownError}: ${msg}`);
+      return sessionError(e);
     }
   }
 
@@ -88,9 +99,7 @@ class BaseSessionUseCase<
       }
       return Ok(null);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      console.error("[SessionUseCase]", msg, e);
-      return Err(`${CommonUseCaseError.UnknownError}: ${msg}`);
+      return sessionError(e);
     }
   }
 
@@ -133,9 +142,7 @@ class BaseSessionUseCase<
       }
       return Ok(session);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      console.error("[SessionUseCase]", msg, e);
-      return Err(`${CommonUseCaseError.UnknownError}: ${msg}`);
+      return sessionError(e);
     }
   }
 
@@ -155,9 +162,7 @@ class BaseSessionUseCase<
       }
       return Ok(null);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      console.error("[SessionUseCase]", msg, e);
-      return Err(`${CommonUseCaseError.UnknownError}: ${msg}`);
+      return sessionError(e);
     }
   }
 }

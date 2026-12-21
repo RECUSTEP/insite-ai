@@ -19,27 +19,29 @@ export const ErrorMessages = {
 export const projectSchema = z.object({
   id: z.number().optional(),
   name: z
-    .string({ required_error: ErrorMessages.ProjectNameRequired })
+    .string({ error: (issue) => (issue.input === undefined ? ErrorMessages.ProjectNameRequired : undefined) })
     .min(1, ErrorMessages.ProjectNameRequired),
   managerName: z
-    .string({ required_error: ErrorMessages.ManagerNameRequired })
+    .string({ error: (issue) => (issue.input === undefined ? ErrorMessages.ManagerNameRequired : undefined) })
     .min(1, ErrorMessages.ManagerNameRequired),
   ownerName: z
-    .string({ required_error: ErrorMessages.OwnerNameRequired })
+    .string({ error: (issue) => (issue.input === undefined ? ErrorMessages.OwnerNameRequired : undefined) })
     .min(1, ErrorMessages.OwnerNameRequired),
   projectId: z
-    .string({ required_error: ErrorMessages.ProjectIdRequired })
+    .string({ error: (issue) => (issue.input === undefined ? ErrorMessages.ProjectIdRequired : undefined) })
     .min(1, ErrorMessages.ProjectIdRequired),
   apiUsageLimit: z
     .number({
-      required_error: ErrorMessages.ApiUsageLimitRequired,
-      message: ErrorMessages.ApiUsageLimitMustBeNumber,
+      error: (issue) =>
+        issue.input === undefined
+          ? ErrorMessages.ApiUsageLimitRequired
+          : ErrorMessages.ApiUsageLimitMustBeNumber,
     })
     .int(ErrorMessages.ApiUsageLimitMustBeInteger)
     .nonnegative(ErrorMessages.ApiUsageLimitMustBeNonnegative),
   authId: z
     .string({
-      required_error: ErrorMessages.AuthIdRequired,
+      error: (issue) => (issue.input === undefined ? ErrorMessages.AuthIdRequired : undefined),
     })
     .min(1, ErrorMessages.AuthIdRequired),
   seoAddonEnabled: z.boolean().optional(),

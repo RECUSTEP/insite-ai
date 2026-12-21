@@ -2,6 +2,7 @@
 
 import { Select } from "@/components/ui/select";
 import { Portal } from "@ark-ui/react";
+import { createListCollection } from "@ark-ui/react/select";
 import { ChevronDownIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -38,7 +39,7 @@ export const ProjectSelector = (props: Props) => {
 
   return (
     <Select.Root
-      items={items}
+      collection={createListCollection({ items })}
       value={[found?.projectId ?? ""]}
       onValueChange={(e) => {
         const value = e.value[0] ?? "";

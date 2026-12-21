@@ -6,6 +6,7 @@ import { Select } from "@/components/ui/select";
 import { Table } from "@/components/ui/table";
 import { Text, type TextProps } from "@/components/ui/text";
 import { Select as UnstyledSelect } from "@ark-ui/react";
+import { createListCollection } from "@ark-ui/react/select";
 import {
   createColumnHelper,
   flexRender,
@@ -279,7 +280,7 @@ function AiTypeSelect({ column }: { column: Column<History> }) {
 
   return (
     <Select.Root
-      items={items}
+      collection={createListCollection({ items })}
       className={css({ w: "fit-content" })}
       size="sm"
       onValueChange={(e) => column.setFilterValue(e.value[0])}
@@ -338,7 +339,9 @@ function Pagination({ table }: { table: ReturnType<typeof useReactTable<History>
         <Select.Root
           size="sm"
           positioning={{ sameWidth: true }}
-          items={perPage.map((value) => ({ label: value.toString(), value: value.toString() }))}
+          collection={createListCollection({
+            items: perPage.map((value) => ({ label: value.toString(), value: value.toString() })),
+          })}
           onValueChange={(e) => table.setPageSize(Number(e.value[0]))}
           value={[table.getState().pagination.pageSize.toString()]}
         >

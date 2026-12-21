@@ -223,6 +223,17 @@ const TONE_STYLE_PROMPTS: Record<string, string> = {
     "以下のトーン・文体で出力してください：優しく温かみのある表現。柔らかい言葉遣いで、相手を安心させる。",
 };
 
+// Keep the multipart field a string in the RPC contract.
+function parseConversationHistory(raw: string | undefined): ConversationMessage[] | undefined {
+  if (!raw) return undefined;
+  try {
+    const parsed = z.array(conversationMessageSchema).safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data.slice(-20) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const formValidator = validator("form", async (value, c) => {
   const parsed = z.string().optional().safeParse(value.instruction);
   if (!parsed.success) {
@@ -230,21 +241,7 @@ const formValidator = validator("form", async (value, c) => {
   }
   const instruction = parsed.data;
 
-  const conversationHistoryRaw = z.string().optional().safeParse(value.conversationHistory);
-  let conversationHistory: ConversationMessage[] | undefined;
-  if (conversationHistoryRaw.success && conversationHistoryRaw.data) {
-    try {
-      const parsed = z
-        .array(conversationMessageSchema)
-        .safeParse(JSON.parse(conversationHistoryRaw.data));
-      if (parsed.success) {
-        conversationHistory = parsed.data.slice(-20);
-      }
-    } catch {
-      // ignore invalid JSON
-    }
-  }
-
+  const conversationHistory = z.string().optional().safeParse(value.conversationHistory);
   const form = await c.req.formData();
   const images: File[] = [];
   form.forEach((v: unknown, key: string) => {
@@ -264,7 +261,7 @@ const formValidator = validator("form", async (value, c) => {
   return {
     instruction,
     images,
-    conversationHistory,
+    conversationHistory: conversationHistory.success ? conversationHistory.data : undefined,
     toneStyle,
   };
 });
@@ -505,7 +502,7 @@ const analysisHandler = projectGuard.createHandlers(
         system,
         user,
         "images" in form ? form.images : undefined,
-        isConsultType ? rawForm.conversationHistory : undefined,
+        isConsultType ? parseConversationHistory(rawForm.conversationHistory) : undefined,
       );
     }
 

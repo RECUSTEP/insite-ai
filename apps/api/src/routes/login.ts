@@ -13,10 +13,10 @@ export const ErrorMessages = {
 
 export const loginSchema = z.object({
   id: z
-    .string({ required_error: ErrorMessages.UsernameRequired })
+    .string({ error: (issue) => (issue.input === undefined ? ErrorMessages.UsernameRequired : undefined) })
     .min(1, ErrorMessages.UsernameRequired),
   password: z
-    .string({ required_error: ErrorMessages.PasswordRequired })
+    .string({ error: (issue) => (issue.input === undefined ? ErrorMessages.PasswordRequired : undefined) })
     .min(1, ErrorMessages.PasswordRequired),
 });
 

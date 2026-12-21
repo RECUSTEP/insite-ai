@@ -2,7 +2,7 @@
 
 import { createClient } from "@/lib/api";
 import type { SubmissionResult } from "@conform-to/react";
-import { parseWithZod } from "@conform-to/zod";
+import { parseWithZod } from "@conform-to/zod/v4";
 import { loginSchema } from "api/schema";
 import { parseSetCookie } from "next/dist/compiled/@edge-runtime/cookies";
 import { cookies } from "next/headers";

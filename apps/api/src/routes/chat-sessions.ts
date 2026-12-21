@@ -30,6 +30,7 @@ export const route = new Hono<Env>()
     "/:id",
     ...projectGuard.createHandlers(async (c) => {
       const id = c.req.param("id");
+      if (!id) return c.json({ error: "Missing session ID" }, 400);
       const result = await c.var.chatSessionUseCase.getChatSession({ id });
       if (!result.ok) {
         return c.json({ error: result.val }, 404);
@@ -76,6 +77,7 @@ export const route = new Hono<Env>()
       ),
       async (c) => {
         const id = c.req.param("id");
+        if (!id) return c.json({ error: "Missing session ID" }, 400);
         const { messages } = c.req.valid("json");
         const result = await c.var.chatSessionUseCase.updateChatSession({ id, messages });
         if (!result.ok) {

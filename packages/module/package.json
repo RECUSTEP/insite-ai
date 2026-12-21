@@ -21,12 +21,12 @@
     "@oslojs/crypto": "^0.6.2",
     "@repo/db": "workspace:*",
     "drizzle-orm": "catalog:",
-    "drizzle-zod": "^0.5.1",
+    "drizzle-zod": "0.8.3",
     "ts-results": "^3.3.0",
-    "zod": "^3.23.8"
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@libsql/client": "^0.7.0",
+    "@libsql/client": "0.17.4",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "^20",
     "typescript": "^5",
