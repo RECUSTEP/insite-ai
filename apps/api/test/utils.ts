@@ -1,4 +1,3 @@
-import { createClient } from "@libsql/client";
 import * as schema from "@repo/db/schema";
 import type {
   AdminSessionInsert,
@@ -11,6 +10,7 @@ import {
   AnalysisHistoryUseCase,
   ApiUsageUseCase,
   ApplicationSettingUseCase,
+  AuthUseCase,
   HelpUseCase,
   ProjectInfoUseCase,
   ProjectUseCase,
@@ -19,25 +19,16 @@ import {
 } from "@repo/module/service";
 import { eq } from "drizzle-orm";
 import type { LibSQLDatabase } from "drizzle-orm/libsql";
-import { drizzle } from "drizzle-orm/libsql";
-import { migrate } from "drizzle-orm/libsql/migrator";
 import type { Hono } from "hono";
 import { createMiddleware } from "hono/factory";
 import type { Env } from "../src/env";
+import { initDb } from "../../../packages/module/test/utils";
 
-export async function initDb() {
-  const client = createClient({
-    url: ":memory:",
-  });
-  const db = drizzle(client, { schema });
-  await migrate(db, {
-    migrationsFolder: "./migrations",
-  });
-  return [client, db] as const;
-}
+export { initDb };
 
 export function mockUseCase(db: LibSQLDatabase<typeof schema>) {
   return createMiddleware(async (c, next) => {
+    c.set("authUseCase", new AuthUseCase(db));
     c.set("projectUseCase", new ProjectUseCase(db));
     c.set("apiUsageUseCase", new ApiUsageUseCase(db));
     c.set("analysisHistoryUseCase", new AnalysisHistoryUseCase(db));

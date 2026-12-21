@@ -1,16 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { initDb } from "../../test/utils";
+import { initProjectDb } from "../../test/utils";
 import { ProjectUseCaseError } from "../error";
-import type { ProjectInsert } from "../schema";
-import { ProjectUseCase } from "./project";
+import { type CreateProjectInput, ProjectUseCase } from "./project";
 
 describe("ProjectUseCase", () => {
-  let client: Awaited<ReturnType<typeof initDb>>[0];
-  let db: Awaited<ReturnType<typeof initDb>>[1];
+  let client: Awaited<ReturnType<typeof initProjectDb>>[0];
+  let db: Awaited<ReturnType<typeof initProjectDb>>[1];
   let usecase: ProjectUseCase<"libsql">;
 
   beforeEach(async () => {
-    [client, db] = await initDb();
+    [client, db] = await initProjectDb();
     usecase = new ProjectUseCase(db);
   });
 
@@ -18,12 +17,12 @@ describe("ProjectUseCase", () => {
     client.close();
   });
 
-  const defaultProject: ProjectInsert = {
+  const defaultProject: CreateProjectInput = {
     name: "test",
     managerName: "test",
     ownerName: "test",
     projectId: "test",
-    projectPass: "test",
+    authId: "test",
     apiUsageLimit: 100,
   };
 
@@ -118,7 +117,7 @@ describe("ProjectUseCase", () => {
       projectId: `project-${i}`,
     }));
     await Promise.all(projects.map((project) => usecase.createProject(project)));
-    const count = await usecase.countProjects();
+    const count = await usecase.countProjects({});
     expect(count.ok).toBe(true);
     expect(count.val).toBe(10);
   });

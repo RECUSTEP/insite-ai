@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { initDb } from "../../test/utils";
+import { initProjectDb } from "../../test/utils";
 import { ApiUsageUseCaseError } from "../error";
 import { ApiUsageUseCase } from "./api-usage";
 import { ProjectUseCase } from "./project";
 
 describe("ApiUsageUseCase", () => {
-  let client: Awaited<ReturnType<typeof initDb>>[0];
-  let db: Awaited<ReturnType<typeof initDb>>[1];
+  let client: Awaited<ReturnType<typeof initProjectDb>>[0];
+  let db: Awaited<ReturnType<typeof initProjectDb>>[1];
   let usecase: ApiUsageUseCase<"libsql">;
 
   const defaultProject = {
@@ -14,13 +14,13 @@ describe("ApiUsageUseCase", () => {
     managerName: "test",
     ownerName: "test",
     projectId: "test",
-    projectPass: "test",
+    authId: "test",
     apiUsageLimit: 100,
   };
 
   beforeEach(async () => {
     vi.useFakeTimers();
-    [client, db] = await initDb();
+    [client, db] = await initProjectDb();
     usecase = new ApiUsageUseCase(db);
     const projectUseCase = new ProjectUseCase(db);
     await projectUseCase.createProject(defaultProject);

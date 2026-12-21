@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { initDb } from "../../test/utils";
+import { initDb, initProjectDb } from "../../test/utils";
 import { CommonUseCaseError, SessionUseCaseError } from "../error";
 import { ProjectUseCase } from "./project";
 import { AdminSessionUseCase, SessionUseCase } from "./session";
@@ -84,7 +84,7 @@ describe("SessionUseCase", () => {
 
   beforeEach(async () => {
     vi.useFakeTimers();
-    [client, db] = await initDb();
+    [client, db] = await initProjectDb();
     usecase = new SessionUseCase(db, { sessionDuration: 1000 * 60 * 60 });
     projectUseCase = new ProjectUseCase(db);
     await projectUseCase.createProject({
@@ -92,7 +92,7 @@ describe("SessionUseCase", () => {
       managerName: "test",
       ownerName: "test",
       projectId: "test",
-      projectPass: "test",
+      authId: "test",
       apiUsageLimit: 100,
     });
   });
@@ -103,27 +103,27 @@ describe("SessionUseCase", () => {
   });
 
   it("createSessionでセッションが作成できる", async () => {
-    const session = await usecase.createSession({ projectId: "test" });
+    const session = await usecase.createSession({ authId: "test", projectId: "test" });
     expect(session.ok).toBe(true);
     expect(session.unwrap().id).toBeDefined();
     expect(session.unwrap().expiresAt).toBeGreaterThan(Date.now());
   });
 
   it("存在しないプロジェクトIDでcreateSessionするとエラー", async () => {
-    const session = await usecase.createSession({ projectId: "invalid" });
+    const session = await usecase.createSession({ authId: "test", projectId: "invalid" });
     expect(session.ok).toBe(false);
-    expect(session.val).toBe(CommonUseCaseError.UnknownError);
+    expect(session.val).toBe(`${CommonUseCaseError.UnknownError}: FOREIGN KEY constraint failed`);
   });
 
   it("validateSessionでセッションが検証できる", async () => {
-    const session = await usecase.createSession({ projectId: "test" });
+    const session = await usecase.createSession({ authId: "test", projectId: "test" });
     const result = await usecase.validateSession({ id: session.unwrap().id });
     expect(result.ok).toBe(true);
     expect(result.val).toMatchObject(session.unwrap());
   });
 
   it("validateSessionでセッションの期限が延長される", async () => {
-    const session = await usecase.createSession({ projectId: "test" });
+    const session = await usecase.createSession({ authId: "test", projectId: "test" });
     vi.advanceTimersByTime(1000 * 60 * 60);
     const result = await usecase.validateSession({ id: session.unwrap().id });
     expect(result.ok).toBe(true);
@@ -138,7 +138,7 @@ describe("SessionUseCase", () => {
   });
 
   it("validateSessionでセッションが期限切れの場合はnull", async () => {
-    const session = await usecase.createSession({ projectId: "test" });
+    const session = await usecase.createSession({ authId: "test", projectId: "test" });
     vi.advanceTimersByTime(1000 * 60 * 60 + 1);
     const result = await usecase.validateSession({ id: session.unwrap().id });
     expect(result.ok).toBe(true);
@@ -149,7 +149,7 @@ describe("SessionUseCase", () => {
   });
 
   it("セッション中にプロジェクトを削除するとセッションが削除される", async () => {
-    const session = await usecase.createSession({ projectId: "test" });
+    const session = await usecase.createSession({ authId: "test", projectId: "test" });
     await projectUseCase.deleteProject({ projectId: "test" });
     const result = await usecase.validateSession({ id: session.unwrap().id });
     expect(result.ok).toBe(true);
@@ -157,7 +157,7 @@ describe("SessionUseCase", () => {
   });
 
   it("deleteSessionでセッションが削除できる", async () => {
-    const session = await usecase.createSession({ projectId: "test" });
+    const session = await usecase.createSession({ authId: "test", projectId: "test" });
     const result = await usecase.deleteSession({ id: session.unwrap().id });
     expect(result.ok).toBe(true);
     const validate = await usecase.validateSession({ id: session.unwrap().id });

@@ -2,7 +2,7 @@ import { ProjectUseCaseError } from "@repo/module/error";
 import { createFactory } from "hono/factory";
 import { testClient } from "hono/testing";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createAdminSessionFactory, createInitApp, initDb } from "../../../test/utils";
+import { createAdminSessionFactory, createAuthFactory, createInitApp, initDb } from "../../../test/utils";
 import { ADMIN_SESSION_COOKIE } from "../../libs/cookie";
 import { type Env, initApp } from "./_factory";
 
@@ -14,6 +14,7 @@ describe("projects", () => {
 
   beforeEach(async () => {
     [client, db] = await initDb();
+    await createAuthFactory(db)();
     vi.doMock("./_factory", () => ({
       adminGuard: createFactory<Env>({
         initApp(app) {

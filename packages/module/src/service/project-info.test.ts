@@ -1,26 +1,26 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { initDb } from "../../test/utils";
+import { initProjectDb } from "../../test/utils";
 import { ProjectInfoUseCaseError } from "../error";
-import type { ProjectInfoInsert, ProjectInsert } from "../schema";
-import { ProjectUseCase } from "./project";
+import type { ProjectInfoInsert } from "../schema";
+import { type CreateProjectInput, ProjectUseCase } from "./project";
 import { ProjectInfoUseCase } from "./project-info";
 
 describe("ProjectInfoUseCase", () => {
-  let client: Awaited<ReturnType<typeof initDb>>[0];
-  let db: Awaited<ReturnType<typeof initDb>>[1];
+  let client: Awaited<ReturnType<typeof initProjectDb>>[0];
+  let db: Awaited<ReturnType<typeof initProjectDb>>[1];
   let usecase: ProjectInfoUseCase<"libsql">;
 
-  const defaultProject: ProjectInsert = {
+  const defaultProject: CreateProjectInput = {
     name: "test",
     managerName: "test",
     ownerName: "test",
     projectId: "test",
-    projectPass: "test",
+    authId: "test",
     apiUsageLimit: 100,
   };
 
   beforeEach(async () => {
-    [client, db] = await initDb();
+    [client, db] = await initProjectDb();
     usecase = new ProjectInfoUseCase(db);
     const projectUseCase = new ProjectUseCase(db);
     await projectUseCase.createProject(defaultProject);
