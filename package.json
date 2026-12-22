@@ -50,7 +50,8 @@
       "@cloudflare/next-on-pages>miniflare": "5.20261217.1",
       "@cloudflare/workers-types": "4.20260702.1",
       "vercel>@vercel/fun": "1.4.1",
-      "@mapbox/node-pre-gyp>tar": "8.1.12"
+      "@mapbox/node-pre-gyp>tar": "8.1.12",
+      "mdast-util-to-hast@13": "13.2.2"
     }
   }
 }
